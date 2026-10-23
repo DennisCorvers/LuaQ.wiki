@@ -5,19 +5,19 @@ value, behavior notes, and an example.
 
 ## Filter and transform
 
-- [[Where]]
-- [[Map]] (`select` alias)
 - [[FlatMap]] (`selectMany` alias)
+- [[Map]] (`select` alias)
 - [[Take]]
 - [[TakeWhile]]
+- [[Where]]
 
 ## Combine and set operations
 
 - [[Concat]]
-- [[Unique]] (`distinct` alias)
 - [[Difference]] (`except` alias)
-- [[Union]]
 - [[Intersect]]
+- [[Union]]
+- [[Unique]] (`distinct` alias)
 - [[Zip]]
 
 ## Group
@@ -28,9 +28,9 @@ value, behavior notes, and an example.
 ## Sort
 
 - [[Sort]]
-- [[SortDescending]] (`orderDecending` alias)
 - [[SortBy]] (`orderBy` alias)
 - [[SortByDescending]] (`orderByDecending` alias)
+- [[SortDescending]] (`orderDecending` alias)
 - [[ThenBy]]
 - [[ThenByDecending]]
 
