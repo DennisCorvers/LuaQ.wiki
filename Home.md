@@ -22,15 +22,13 @@ local candidates = {}
 for _, offer in ipairs(offers) do
     local profit = offer.sellPrice - offer.buyPrice
     if offer.buyPrice > 0 and offer.tradesLastHour >= 10 and profit >= 5000 then
-        candidates[#candidates + 1] = {
-            item = offer.item,
-            profit = profit,
-            tradesLastHour = offer.tradesLastHour,
-        }
+        candidates[#candidates + 1] = offer
     end
 end
 
-table.sort(candidates, function(a, b) return a.profit > b.profit end)
+table.sort(candidates, function(a, b)
+    return a.sellPrice - a.buyPrice > b.sellPrice - b.buyPrice
+end)
 for i = #candidates, 6, -1 do candidates[i] = nil end
 local bestFlips = candidates
 ```
@@ -45,20 +43,13 @@ local bestFlips = LuaQ.from(offers)
         and offer.sellPrice - offer.buyPrice >= 5000 end)
     :sortByDescending(function(offer) return offer.sellPrice - offer.buyPrice end)
     :take(5)
-    :map(function(offer)
-        return {
-            item = offer.item,
-            profit = offer.sellPrice - offer.buyPrice,
-            tradesLastHour = offer.tradesLastHour,
-        }
-    end)
     :toTable()
 ```
 
-Both versions return the same compact records, ordered by gross profit. The
-LuaQ query replaces the explicit candidate-building loop, sort, and trimming
-with a short chain of `where`, `sortByDescending`, `take`, and `map`. It maps
-only the five results. Margins here are before any fees.
+Both versions return the original offer records for the five highest gross
+margins. The LuaQ query replaces the explicit filtering loop, sort, and list
+trimming with `where`, `sortByDescending`, and `take`. Margins here are before
+any fees.
 
 ## Source
 
