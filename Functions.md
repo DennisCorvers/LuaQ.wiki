@@ -1,27 +1,27 @@
 # Function reference
 
-LuaQ functions are grouped here by purpose. The sidebar lists every canonical
-function and alias alphabetically. Select a function for its syntax, parameters,
-return value, remarks, and a focused example.
+Each canonical function has one reference page. The sidebar separates canonical
+functions from aliases; aliases link to the same page as the equivalent
+canonical function.
 
 ## Functions
 
-- [[Aggregate]] (`fold`, `reduce`)
+- [[Aggregate]]
 - [[All]]
 - [[Any]]
 - [[Concat]]
-- [[Contains]] (`has`)
-- [[Count]] (`countBy`, `length`, `lengthBy`)
-- [[Create]] (`from`)
+- [[Contains]]
+- [[Count]]
+- [[Create]]
 - [[CreateFrom]]
 - [[DeepCopy]]
-- [[Difference]] (`except`)
+- [[Difference]]
 - [[ElementAt]]
 - [[ElementAtOrDefault]]
 - [[First]]
 - [[FirstOrDefault]]
-- [[FlatMap]] (`selectMany`)
-- [[Foreach]] (`each`, `for_each`)
+- [[FlatMap]]
+- [[Foreach]]
 - [[GroupBy]]
 - [[GroupByResult]]
 - [[IndexOf]]
@@ -29,28 +29,54 @@ return value, remarks, and a focused example.
 - [[Ipairs]]
 - [[Last]]
 - [[LastOrDefault]]
-- [[Map]] (`select`)
+- [[Map]]
 - [[Max]]
 - [[Min]]
-- [[New]]
 - [[Pairs]]
 - [[SequenceEquals]]
 - [[Single]]
 - [[SingleOrDefault]]
-- [[Sort]] (`order`)
-- [[SortBy]] (`orderBy`)
-- [[SortByDescending]] (`orderByDecending`)
-- [[SortDescending]] (`orderDecending`)
+- [[Sort]]
+- [[SortBy]]
+- [[SortByDescending]]
+- [[SortDescending]]
 - [[Sum]]
 - [[Take]]
 - [[TakeWhile]]
 - [[ThenBy]]
 - [[ThenByDecending]]
-- [[ToLookup]] (`toMultimap`)
-- [[ToMap]] (`toDictionary`)
+- [[ToLookup]]
+- [[ToMap]]
 - [[ToSet]]
 - [[ToTable]]
 - [[Union]]
-- [[Unique]] (`distinct`)
+- [[Unique]]
 - [[Where]]
 - [[Zip]]
+
+## Aliases
+
+Aliases share the implementation and documentation page of their canonical
+function.
+
+| Alias | Canonical function |
+| --- | --- |
+| `countBy` | [[Count]] |
+| `distinct` | [[Unique]] |
+| `each` | [[Foreach]] |
+| `except` | [[Difference]] |
+| `fold` | [[Aggregate]] |
+| `for_each` | [[Foreach]] |
+| `from` | [[Create]] |
+| `has` | [[Contains]] |
+| `length` | [[Count]] |
+| `lengthBy` | [[Count]] |
+| `order` | [[Sort]] |
+| `orderBy` | [[SortBy]] |
+| `orderByDecending` | [[SortByDescending]] |
+| `orderDecending` | [[SortDescending]] |
+| `reduce` | [[Aggregate]] |
+| `select` | [[Map]] |
+| `selectMany` | [[FlatMap]] |
+| `toDictionary` | [[ToMap]] |
+| `toMultimap` | [[ToLookup]] |

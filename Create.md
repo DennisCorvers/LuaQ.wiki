@@ -38,4 +38,4 @@ local highLevelPlayers = LuaQ.create(playerSource)
 
 ## See also
 
-[[New]] · [[CreateFrom]] · [[Functions]]
+[[CreateFrom]] · [[Functions]]

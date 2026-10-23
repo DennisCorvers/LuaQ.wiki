@@ -36,4 +36,4 @@ end)
 
 ## See also
 
-[[Create]] · [[New]] · [[Functions]]
+[[Create]] · [[Functions]]
