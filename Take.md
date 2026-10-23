@@ -27,10 +27,16 @@ sequence; a count larger than the source returns all available values.
 ## Example
 
 ```lua
-local firstTwo = LuaQ.from({ "a", "b", "c" }):take(2):toTable()
--- { "a", "b" }
+local nearbyPlayers = LuaQ.from({
+    { name = "Ada", distance = 2 },
+    { name = "Bryn", distance = 4 },
+    { name = "Cato", distance = 8 },
+})
+    :take(2)
+    :toTable()
+-- Only the first two nearby players
 ```
 
 ## See also
 
-[[TakeWhile]] · [[Where]] · [[Operators]]
+[[TakeWhile]] · [[Where]] · [[Functions]]

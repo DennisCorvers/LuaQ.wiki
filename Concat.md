@@ -27,12 +27,17 @@ ordering is preserved within each input.
 ## Example
 
 ```lua
-local combined = LuaQ.from({ 1, 2 })
-    :concat({ 3, 4 })
+local combined = LuaQ.from({
+    { name = "Ada", role = "mage" },
+    { name = "Bryn", role = "ranger" },
+})
+    :concat({
+        { name = "Cato", role = "mage" },
+    })
     :toTable()
--- { 1, 2, 3, 4 }
+-- The second party list follows the first
 ```
 
 ## See also
 
-[[Union]] · [[Zip]] · [[Operators]]
+[[Union]] · [[Zip]] · [[Functions]]

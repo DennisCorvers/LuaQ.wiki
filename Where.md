@@ -27,12 +27,16 @@ value and its 1-based position in the source sequence.
 ## Example
 
 ```lua
-local even = LuaQ.from({ 1, 2, 3, 4 })
-    :where(function(value) return value % 2 == 0 end)
+local availableFood = LuaQ.from({
+    { item = "Shark", quantity = 12 },
+    { item = "Saradomin brew", quantity = 0 },
+    { item = "Manta ray", quantity = 6 },
+})
+    :where(function(stack) return stack.quantity > 0 end)
     :toTable()
--- { 2, 4 }
+-- Keeps the Shark and Manta ray stacks
 ```
 
 ## See also
 
-[[Map]] · [[Take]] · [[TakeWhile]] · [[Operators]]
+[[Map]] · [[Take]] · [[TakeWhile]] · [[Functions]]

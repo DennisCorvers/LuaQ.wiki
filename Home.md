@@ -7,8 +7,7 @@ sorting, grouping, queries, and collection conversions.
 ## Documentation
 
 - [[Getting Started]] — load LuaQ, create an `Enumerable`, and run the tests.
-- [[Operators]] — filter, transform, combine, group, and sort values.
-- [[Queries and Collections]] — search, aggregate, iterate, and convert values.
+- [[Functions]] — reference pages for operators, queries, iteration, and conversion.
 
 ## Source
 

@@ -29,12 +29,17 @@ The result selector receives values from the two inputs, not their source keys.
 ## Example
 
 ```lua
-local sums = LuaQ.from({ 1, 2, 3 })
-    :zip({ 10, 20 }, function(a, b) return a + b end)
+local attendance = LuaQ.from({
+    { name = "Ada" },
+    { name = "Bryn" },
+})
+    :zip({ true, false }, function(player, checkedIn)
+        return { name = player.name, checkedIn = checkedIn }
+    end)
     :toTable()
--- { 11, 22 }
+-- { { name = "Ada", checkedIn = true }, { name = "Bryn", checkedIn = false } }
 ```
 
 ## See also
 
-[[Concat]] · [[Map]] · [[Operators]]
+[[Concat]] · [[Map]] · [[Functions]]

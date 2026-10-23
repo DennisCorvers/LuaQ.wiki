@@ -27,12 +27,12 @@ with Lua's `<` operator. `orderBy` is an alias.
 
 ```lua
 local players = {
-    { name = "Bryn", level = 70 },
-    { name = "Ada", level = 90 },
+    { name = "Bryn", combatLevel = 126 },
+    { name = "Ada", combatLevel = 138 },
 }
 
 local ordered = LuaQ.from(players)
-    :sortBy(function(player) return player.level end)
+    :sortBy(function(player) return player.combatLevel end)
     :map(function(player) return player.name end)
     :toTable()
 -- { "Bryn", "Ada" }
@@ -40,4 +40,4 @@ local ordered = LuaQ.from(players)
 
 ## See also
 
-[[Sort]] · [[SortByDescending]] · [[ThenBy]] · [[Operators]]
+[[Sort]] · [[SortByDescending]] · [[ThenBy]] · [[Functions]]

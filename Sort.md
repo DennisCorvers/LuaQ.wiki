@@ -25,10 +25,12 @@ the result is enumerated, not when `sort` is called. `order` is an alias.
 ## Example
 
 ```lua
-local ordered = LuaQ.from({ 3, 1, 2 }):sort():toTable()
--- { 1, 2, 3 }
+local orderedNames = LuaQ.from({ "Bryn", "Ada", "Cato" })
+    :sort()
+    :toTable()
+-- { "Ada", "Bryn", "Cato" }
 ```
 
 ## See also
 
-[[SortDescending]] · [[SortBy]] · [[ThenBy]] · [[Operators]]
+[[SortDescending]] · [[SortBy]] · [[ThenBy]] · [[Functions]]

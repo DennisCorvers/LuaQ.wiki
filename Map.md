@@ -28,12 +28,15 @@ A new `Enumerable` containing the selector results. Selector results may be
 ## Example
 
 ```lua
-local squares = LuaQ.from({ 2, 3, 4 })
-    :map(function(value) return value * value end)
+local playerNames = LuaQ.from({
+    { name = "Ada", role = "mage" },
+    { name = "Bryn", role = "ranger" },
+})
+    :map(function(player) return player.name end)
     :toTable()
--- { 4, 9, 16 }
+-- { "Ada", "Bryn" }
 ```
 
 ## See also
 
-[[Where]] · [[FlatMap]] · [[Operators]]
+[[Where]] · [[FlatMap]] · [[Functions]]

@@ -30,12 +30,17 @@ Selected keys must not be `nil`.
 ## Example
 
 ```lua
-local remaining = LuaQ.from({ 1, 2, 2, 3 })
-    :difference({ 2 })
+local availableTasks = LuaQ.from({
+    { id = "repair", title = "Repair armor" },
+    { id = "supplies", title = "Restock supplies" },
+})
+    :difference({
+        { id = "repair", title = "Already done" },
+    }, function(task) return task.id end)
     :toTable()
--- { 1, 3 }
+-- Keeps only the Restock supplies task
 ```
 
 ## See also
 
-[[Unique]] · [[Union]] · [[Intersect]] · [[Operators]]
+[[Unique]] · [[Union]] · [[Intersect]] · [[Functions]]

@@ -14,17 +14,21 @@ local LuaQ = require("src.enumerable")
 The module returns the `Enumerable` API table. `LuaQ.from(data)` (an alias of
 `LuaQ.create(data)`) wraps a supported iterable in an `Enumerable`.
 
-## First query
+## Example: first query
 
 ```lua
 local LuaQ = require("src.enumerable")
 
-local result = LuaQ.from({ 1, 2, 3, 4 })
-    :where(function(value) return value % 2 == 0 end)
-    :map(function(value) return value * 10 end)
+local result = LuaQ.from({
+    { name = "Ada", level = 92, role = "mage" },
+    { name = "Bryn", level = 78, role = "ranger" },
+    { name = "Cato", level = 85, role = "mage" },
+})
+    :where(function(player) return player.level >= 80 end)
+    :map(function(player) return player.name end)
     :toTable()
 
--- result is { 20, 40 }
+-- result is { "Ada", "Cato" }
 ```
 
 Chainable operators return an `Enumerable`. Use terminal methods such as

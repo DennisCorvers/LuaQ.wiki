@@ -29,15 +29,18 @@ unspecified. Group keys must be valid Lua table keys and cannot be `nil`.
 
 ```lua
 local grouped = LuaQ.from({
-    { name = "Ada", role = "mage" },
-    { name = "Bryn", role = "ranger" },
-    { name = "Cato", role = "mage" },
+    { name = "Ada", role = "mage", team = "North" },
+    { name = "Bryn", role = "ranger", team = "South" },
+    { name = "Cato", role = "mage", team = "North" },
 })
-    :groupBy(function(player) return player.role end)
+    :groupBy(
+        function(player) return player.team end,
+        function(player) return player.name end
+    )
     :toMap()
--- grouped.mage contains Ada and Cato
+-- grouped.North is { "Ada", "Cato" }
 ```
 
 ## See also
 
-[[GroupByResult]] · [[Queries and Collections]] · [[Operators]]
+[[GroupByResult]] · [[ToLookup]] · [[Functions]]

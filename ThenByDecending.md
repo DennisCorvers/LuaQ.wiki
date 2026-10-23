@@ -26,11 +26,20 @@ The method is spelled `thenByDecending` in the current API. Call it on an
 ## Example
 
 ```lua
+local players = {
+    { name = "Ada", role = "mage", damage = 1200 },
+    { name = "Cato", role = "mage", damage = 950 },
+    { name = "Bryn", role = "ranger", damage = 870 },
+}
+
 local ordered = LuaQ.from(players)
     :sortBy(function(player) return player.role end)
-    :thenByDecending(function(player) return player.score end)
+    :thenByDecending(function(player) return player.damage end)
+    :map(function(player) return player.name end)
+    :toTable()
+-- Orders roles ascending, then damage descending
 ```
 
 ## See also
 
-[[SortBy]] · [[ThenBy]] · [[Operators]]
+[[SortBy]] · [[ThenBy]] · [[Functions]]

@@ -27,12 +27,17 @@ with Lua's `>` operator. `orderByDecending` (with this spelling) is an alias.
 ## Example
 
 ```lua
-local ordered = LuaQ.from({ 2, 9, 4 })
-    :sortByDescending(function(value) return value end)
+local ordered = LuaQ.from({
+    { name = "Ada", level = 92 },
+    { name = "Bryn", level = 78 },
+    { name = "Cato", level = 99 },
+})
+    :sortByDescending(function(player) return player.level end)
+    :map(function(player) return player.name end)
     :toTable()
--- { 9, 4, 2 }
+-- { "Cato", "Ada", "Bryn" }
 ```
 
 ## See also
 
-[[SortBy]] · [[SortDescending]] · [[ThenByDecending]] · [[Operators]]
+[[SortBy]] · [[SortDescending]] · [[ThenByDecending]] · [[Functions]]

@@ -27,11 +27,20 @@ evaluated in the order added.
 ## Example
 
 ```lua
+local players = {
+    { name = "Bryn", role = "mage" },
+    { name = "Ada", role = "mage" },
+    { name = "Cato", role = "ranger" },
+}
+
 local ordered = LuaQ.from(players)
     :sortBy(function(player) return player.role end)
     :thenBy(function(player) return player.name end)
+    :map(function(player) return player.name end)
+    :toTable()
+-- { "Ada", "Bryn", "Cato" }
 ```
 
 ## See also
 
-[[SortBy]] · [[ThenByDecending]] · [[Operators]]
+[[SortBy]] · [[ThenByDecending]] · [[Functions]]

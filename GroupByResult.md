@@ -29,21 +29,22 @@ provide a result selector without an element selector.
 ## Example
 
 ```lua
-local totals = LuaQ.from({
-    { role = "mage", score = 12 },
-    { role = "mage", score = 15 },
-    { role = "ranger", score = 8 },
+local summaries = LuaQ.from({
+    { role = "mage", name = "Ada", damage = 1200 },
+    { role = "mage", name = "Cato", damage = 950 },
+    { role = "ranger", name = "Bryn", damage = 870 },
 })
     :groupByResult(
         function(player) return player.role end,
-        function(player) return player.score end,
-        function(role, scores)
-            return { role = role, total = LuaQ.sum(scores) }
+        function(player) return player.damage end,
+        function(role, damageValues)
+            return { role = role, totalDamage = LuaQ.sum(damageValues) }
         end
     )
     :toTable()
+-- One summary per combat role
 ```
 
 ## See also
 
-[[GroupBy]] · [[Queries and Collections]] · [[Operators]]
+[[GroupBy]] · [[ToLookup]] · [[Functions]]

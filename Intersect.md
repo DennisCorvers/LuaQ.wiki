@@ -29,12 +29,19 @@ same selector is applied to both inputs. Selected keys must not be `nil`.
 ## Example
 
 ```lua
-local common = LuaQ.from({ 1, 2, 2, 3 })
-    :intersect({ 2, 3 })
+local party = LuaQ.from({
+    { id = 41, name = "Ada" },
+    { id = 58, name = "Bryn" },
+    { id = 73, name = "Cato" },
+})
+    :intersect({
+        { id = 58, name = "Bryn" },
+        { id = 73, name = "Cato" },
+    }, function(player) return player.id end)
     :toTable()
--- { 2, 3 }
+-- Only players also present in the second roster
 ```
 
 ## See also
 
-[[Unique]] · [[Difference]] · [[Union]] · [[Operators]]
+[[Unique]] · [[Difference]] · [[Union]] · [[Functions]]

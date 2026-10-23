@@ -28,12 +28,16 @@ rejected value are not examined.
 ## Example
 
 ```lua
-local prefix = LuaQ.from({ 2, 4, 6, 7, 8 })
-    :takeWhile(function(value) return value % 2 == 0 end)
+local priceRange = LuaQ.from({
+    { item = "Rune platebody", price = 38000 },
+    { item = "Dragon boots", price = 42000 },
+    { item = "Noxious scythe", price = 240000000 },
+})
+    :takeWhile(function(offer) return offer.price < 50000 end)
     :toTable()
--- { 2, 4, 6 }
+-- Takes affordable offers up to the first expensive item
 ```
 
 ## See also
 
-[[Take]] · [[Where]] · [[Operators]]
+[[Take]] · [[Where]] · [[Functions]]

@@ -42,4 +42,4 @@ local firstByRole = LuaQ.from(players)
 
 ## See also
 
-[[Difference]] · [[Union]] · [[Intersect]] · [[Operators]]
+[[Difference]] · [[Union]] · [[Intersect]] · [[Functions]]

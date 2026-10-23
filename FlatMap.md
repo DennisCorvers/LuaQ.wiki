@@ -28,12 +28,15 @@ supported by LuaQ's iterator setup.
 ## Example
 
 ```lua
-local values = LuaQ.from({ 1, 2 })
-    :flatMap(function(value) return { value, value * 10 } end)
+local drops = LuaQ.from({
+    { npc = "Abyssal demon", items = { "Abyssal whip", "Coins" } },
+    { npc = "Gargoyle", items = { "Granite maul", "Coins" } },
+})
+    :flatMap(function(dropTable) return dropTable.items end)
     :toTable()
--- { 1, 10, 2, 20 }
+-- { "Abyssal whip", "Coins", "Granite maul", "Coins" }
 ```
 
 ## See also
 
-[[Map]] · [[Concat]] · [[Operators]]
+[[Map]] · [[Concat]] · [[Functions]]

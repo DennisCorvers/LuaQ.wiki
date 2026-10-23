@@ -25,10 +25,12 @@ spelling) is an alias.
 ## Example
 
 ```lua
-local ordered = LuaQ.from({ 3, 1, 2 }):sortDescending():toTable()
--- { 3, 2, 1 }
+local orderedDrops = LuaQ.from({ "Coins", "Abyssal whip", "Rune platebody" })
+    :sortDescending()
+    :toTable()
+-- Sorts item names in descending lexicographic order
 ```
 
 ## See also
 
-[[Sort]] · [[SortByDescending]] · [[ThenByDecending]] · [[Operators]]
+[[Sort]] · [[SortByDescending]] · [[ThenByDecending]] · [[Functions]]

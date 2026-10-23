@@ -28,12 +28,18 @@ selector is used for both inputs. Selected keys must not be `nil`.
 ## Example
 
 ```lua
-local combined = LuaQ.from({ "a", "b" })
-    :union({ "b", "c" })
+local party = LuaQ.from({
+    { id = 41, name = "Ada" },
+    { id = 58, name = "Bryn" },
+})
+    :union({
+        { id = 58, name = "Bryn (duplicate)" },
+        { id = 73, name = "Cato" },
+    }, function(player) return player.id end)
     :toTable()
--- { "a", "b", "c" }
+-- Keeps one entry per player id
 ```
 
 ## See also
 
-[[Unique]] · [[Difference]] · [[Intersect]] · [[Operators]]
+[[Unique]] · [[Difference]] · [[Intersect]] · [[Functions]]
