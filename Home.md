@@ -33,8 +33,7 @@ for i = #candidates, 6, -1 do candidates[i] = nil end
 local bestFlips = candidates
 ```
 
-LuaQ expresses the same filter, projection, ordering, and limit as a single
-query:
+LuaQ expresses the same filter, ordering, and limit as a single query:
 
 ```lua
 local bestFlips = LuaQ.from(offers)
