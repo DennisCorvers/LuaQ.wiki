@@ -47,8 +47,7 @@ local bestFlips = LuaQ.from(offers)
 
 Both versions return the original offer records for the five highest gross
 margins. The LuaQ query replaces the explicit filtering loop, sort, and list
-trimming with `where`, `sortByDescending`, and `take`. Margins here are before
-any fees.
+trimming with `where`, `sortByDescending`, and `take`.
 
 ## Source
 
